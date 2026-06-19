@@ -1,0 +1,108 @@
+using System;
+using System.Collections.Generic;
+
+namespace ConsoleApp1
+{
+    public interface IDrawable
+    {
+        void Draw();
+    }
+
+    public class Shape
+    {
+        public virtual double calculate_area()
+        {
+            return 0;
+        }
+    }
+
+    public class Circle : Shape, IDrawable
+    {
+        public double r;
+
+        public Circle(double radius)
+        {
+            r = radius;
+        }
+
+        public override double calculate_area()
+        {
+            return 3.14 * r * r;
+        }
+
+        public void Draw()
+        {
+            Console.WriteLine("коло і радiус " + r);
+        }
+    }
+
+    public class Square : Shape, IDrawable
+    {
+        public double side;
+
+        public Square(double s)
+        {
+            side = s;
+        }
+
+        public override double calculate_area()
+        {
+            return side * side;
+        }
+
+        public void Draw()
+        {
+            Console.WriteLine(" квадрат зі стороною " + side);
+        }
+    }
+
+    public class Triangle : Shape, IDrawable
+    {
+        public double osnova;
+        public double visota;
+
+        public Triangle(double o, double v)
+        {
+            osnova = o;
+            visota = v;
+        }
+
+        public override double calculate_area()
+        {
+            return 0.5 * osnova * visota;
+        }
+
+        public void Draw()
+        {
+            Console.WriteLine("Малюємо трикутник з основою " + osnova);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List<Shape> myShapes = new List<Shape>();
+            
+            myShapes.Add(new Circle(5));
+            myShapes.Add(new Square(4));
+            myShapes.Add(new Triangle(6, 3));
+
+            foreach (Shape s in myShapes)
+            {
+                double area = s.calculate_area();
+                Console.WriteLine("Фiгура: " + s.GetType().Name + ", Площа = " + area);
+
+                IDrawable d = s as IDrawable;
+                if (d != null)
+                {
+                    d.Draw();
+                }
+                
+                Console.WriteLine("-----------------------------");
+            }
+
+            Console.ReadKey();
+        }
+    }
+}
